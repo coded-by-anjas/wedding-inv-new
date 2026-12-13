@@ -3,7 +3,7 @@
 Semua foto undangan ada di folder `public/images/photos/`, dan semuanya "dipanggil" dari satu file: `config/invitation.ts`.
 Di file config, tiap foto ada komentar `// [Foto #N]` — nomornya sama dengan nomor di gambar-gambar di bawah.
 
-Total ada **9 foto** + **1 lagu**.
+Total ada **10 file foto** (slot 2 terdiri dari 2 file: kiri & kanan) + **1 lagu**.
 
 ## Peta cepat (seluruh halaman)
 
@@ -11,10 +11,11 @@ Total ada **9 foto** + **1 lagu**.
 
 | No | Muncul di | File | Kunci di config | Rasio | Ukuran min. |
 |---|---|---|---|---|---|
-| 1 | Cover (bingkai perak) | `cover.webp` | `cover.foto` | 4:5 potret | 900 × 1125 |
-| 2 | "These Kids" (2 bingkai foto kecil) | `kids.webp` | `kids.foto` | 3:2 landscape | 900 × 600 |
-| 3 | Bingkai oval mempelai wanita | `bride.webp` | `mempelai.wanita.foto` | 3:4 potret | 600 × 800 |
-| 4 | Bingkai oval mempelai pria | `groom.webp` | `mempelai.pria.foto` | 3:4 potret | 600 × 800 |
+| 1 | Cover (bingkai perak) | `cover.webp` | `cover.foto` | ±7:8 potret | 1000 × 1150 |
+| 2 kiri | "These Kids" bingkai kiri | `kids-kiri.webp` | `kids.kiri.foto` | 3:4 potret | 600 × 800 |
+| 2 kanan | "These Kids" bingkai kanan | `kids-kanan.webp` | `kids.kanan.foto` | 3:4 potret | 600 × 800 |
+| 3 | Bingkai oval mempelai wanita | `bride.webp` | `mempelai.wanita.foto` | 4:5 potret | 480 × 600 |
+| 4 | Bingkai oval mempelai pria | `groom.webp` | `mempelai.pria.foto` | 4:5 potret | 480 × 600 |
 | 5 | "Our Story" (2 liontin hati) | `story.webp` | `story.foto` | 3:4 potret | 800 × 1067 |
 | 6 | Galeri kiri atas | `gallery-1.webp` | `galeri.foto` baris ke-1 | 3:4 potret | 700 × 933 |
 | 7 | Galeri kanan atas | `gallery-2.webp` | `galeri.foto` baris ke-2 | 3:4 potret | 700 × 933 |
@@ -51,21 +52,23 @@ Setelah ganti: commit & push → Vercel otomatis deploy ulang. Kalau di browser 
 <img src="foto/01-cover.jpg" alt="Foto 1 cover" width="320">
 
 - Kunci config: `cover.foto` (+ `cover.posisiFoto`). Foto ini juga dipakai sebagai gambar preview kalau link dibagikan di WhatsApp (`meta.gambarPreview`).
-- Rasio **4:5 potret**, min. 900 × 1125 px.
+- Rasio **±7:8 potret** (4:5 juga oke), min. 1000 × 1150 px. Foto mengisi penuh bingkai oval (dipotong rapi dari tengah).
 - Bingkainya oval: **wajah berdua di tengah, agak ke atas** (sekitar 1/3 dari atas). Sisakan ruang di pinggir karena tepi foto ketutup bingkai.
 
-### 2 · These Kids — `kids.webp`
-<img src="foto/02-kids.jpg" alt="Foto 2 kids" width="360">
+### 2 · These Kids — `kids-kiri.webp` dan `kids-kanan.webp`
+<img src="foto/02-kids.jpg" alt="Foto 2 kids kiri dan kanan" width="360">
 
-- Kunci config: `kids.foto` (+ `kids.posisiFoto`).
-- **Satu file** landscape **3:2** (min. 900 × 600) yang otomatis dipotong jadi 2 bingkai: **setengah kiri** → bingkai kiri, **setengah kanan** → bingkai kanan.
-- Cara bikinnya: gabungkan 2 foto masa kecil berdampingan (kiri = mempelai pria kecil, kanan = mempelai wanita kecil — atau sesukamu). Tiap foto kecil kira-kira rasio 3:4, wajah di tengah masing-masing setengah. Bisa pakai Canva / Photopea, ukuran kanvas 1200 × 800.
+- Slot 2 sekarang pakai **2 file terpisah**:
+  - **Bingkai kiri** → `kids-kiri.webp`, kunci config `kids.kiri.foto` (+ `kids.kiri.posisiFoto`). Cari `[Foto #2 kiri]` di config.
+  - **Bingkai kanan** → `kids-kanan.webp`, kunci config `kids.kanan.foto` (+ `kids.kanan.posisiFoto`). Cari `[Foto #2 kanan]` di config.
+- Tiap foto rasio **3:4 potret** (min. 600 × 800), satu anak per foto, wajah di tengah agak ke atas.
+- Mau tukar kiri ↔ kanan? Cukup tukar path di config, atau tukar nama filenya.
 
 ### 3 & 4 · Mempelai — `bride.webp` dan `groom.webp`
 <img src="foto/03-mempelai.jpg" alt="Foto 3 dan 4 mempelai" width="340">
 
 - Kunci config: `mempelai.wanita.foto` (#3) dan `mempelai.pria.foto` (#4), masing-masing ada `posisiFoto`.
-- Rasio **3:4 potret**, min. 600 × 800 px. Foto sendiri (solo), dari dada ke atas.
+- Rasio **4:5 potret**, min. 480 × 600 px. Foto sendiri (solo), dari dada ke atas. Foto mengisi penuh bingkai oval (dipotong rapi dari tengah).
 - Bingkainya oval kecil: **wajah di tengah dan cukup besar**. Untuk #4 (pria), lubang oval sedikit ke kanan, jadi wajah sedikit ke kanan dari tengah lebih pas — atau atur pakai `posisiFoto`.
 
 ### 5 · Our Story — `story.webp`

@@ -19,7 +19,7 @@ Semua dikelompokkan per section, tiap kunci ada komentarnya:
 | `tamu` | "Kepada Yth.", "Bapak/Ibu/Saudara/i", nama default untuk halaman `/` |
 | `cover` | "You got mail from", "&", tombol "Buka Undangan", foto bingkai cover |
 | `ayat` | Ayat Arab, terjemahan, sumber (QS. Ar-Rum: 21) |
-| `kids` | "These Kids / are Getting Married", "A LONG TIME AGO...", ceritanya, penutup, foto 2 anak |
+| `kids` | "These Kids / are Getting Married", "A LONG TIME AGO...", ceritanya, penutup, 2 foto anak (kiri & kanan) |
 | `mempelai` | Kalimat undangan, lalu `wanita` & `pria`: panggilan (dipakai di cover), nama lengkap, label "The Bride/The Groom", orang tua, foto |
 | `acara` | **`tanggal`** hari H, jam & zona waktu countdown, label tanggal/bulan (otomatis), kalender (otomatis), timeline Akad/Resepsi, judul & detail lokasi, tombol & link Google Maps |
 | `story` | Judul "Our Story", 4 bab (judul + cerita), penutup "From hello to forever", foto liontin hati |
@@ -39,9 +39,9 @@ Cukup ganti `acara.tanggal` (format `TAHUN-BULAN-TANGGAL`, mis. `"2027-03-14"`).
 ### Foto
 > 📸 **Peta lengkap semua foto (bergambar) + cara ganti, geser/zoom & ganti lagu: [docs/PANDUAN-FOTO.md](docs/PANDUAN-FOTO.md)**
 
-Taruh foto di `public/images/photos/` lalu ganti path-nya di config (`cover.foto`, `kids.foto`, `mempelai.wanita.foto`, `mempelai.pria.foto`, `story.foto`, `galeri.foto[0..3]`). Format jpg/png/webp bisa. Usahakan rasionya mirip foto contoh (ada catatan rasio di config). Supaya ringan, kecilkan dulu ke lebar ±1000 px.
+Taruh foto di `public/images/photos/` lalu ganti path-nya di config (`cover.foto`, `kids.kiri.foto`, `kids.kanan.foto`, `mempelai.wanita.foto`, `mempelai.pria.foto`, `story.foto`, `galeri.foto[0..3]`). Format jpg/png/webp bisa. Usahakan rasionya mirip foto contoh (ada catatan rasio di config). Supaya ringan, kecilkan dulu ke lebar ±1000 px.
 - Tiap foto punya `posisiFoto: { x, y, zoom }` untuk geser/zoom foto di bingkai tanpa crop ulang.
-- `kids.foto` = **satu** foto landscape berisi 2 anak berdampingan, otomatis dipotong jadi 2 bingkai (kiri & kanan).
+- `kids.kiri.foto` & `kids.kanan.foto` = **dua** foto masa kecil terpisah (rasio ±3:4): satu untuk bingkai kiri, satu untuk bingkai kanan. Masing-masing punya `posisiFoto` sendiri.
 
 ### Panjang teks
 Teks yang lebih panjang dari contoh **otomatis dikecilkan** (sampai 55%) supaya tetap muat di kotaknya. Tetap usahakan panjangnya mirip contoh; di config ada catatan "maks ±" untuk teks yang paling sensitif. Nama tamu yang panjang juga otomatis dikecilkan.

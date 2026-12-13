@@ -38,7 +38,7 @@ export const undangan = {
     judulKecil: "You got mail from",
     tandaDan: "&",
     tombolBuka: "Buka Undangan",
-    /** Foto di bingkai perak cover (rasio ±4:5, potret). */
+    /** Foto di bingkai oval cover (rasio ±7:8, potret; foto mengisi penuh bingkai, dipotong dari tengah). */
     foto: "/images/photos/cover.webp", // [Foto #1] lihat docs/PANDUAN-FOTO.md
     posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
   },
@@ -57,10 +57,15 @@ export const undangan = {
     subjudul: "A LONG TIME AGO...",
     cerita: "Ada dua anak kecil\nyang berjalan di dunianya masing-masing.\nTanpa tahu, suatu hari nanti\njalan mereka akan dipertemukan.", // maks ± 4 baris
     penutup: "And this is where it begins.",
-    /** SATU foto berisi 2 anak berdampingan (rasio ±3:2, landscape);
-     *  otomatis dipotong jadi 2 bingkai: bagian kiri & bagian kanan. */
-    foto: "/images/photos/kids.webp", // [Foto #2] lihat docs/PANDUAN-FOTO.md
-    posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
+    /** 2 foto masa kecil TERPISAH (rasio ±3:4, potret), masing-masing punya posisiFoto sendiri. */
+    kiri: {
+      foto: "/images/photos/kids-kiri.webp", // [Foto #2 kiri] bingkai kiri — lihat docs/PANDUAN-FOTO.md
+      posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai kiri (lihat panduan)
+    },
+    kanan: {
+      foto: "/images/photos/kids-kanan.webp", // [Foto #2 kanan] bingkai kanan — lihat docs/PANDUAN-FOTO.md
+      posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai kanan (lihat panduan)
+    },
   },
 
   // ───────────────────────── MEMPELAI ─────────────────────────
@@ -71,7 +76,7 @@ export const undangan = {
       namaLengkap: "Nashwa Zahira",
       label: "The Bride",
       orangTua: "Putri dari Bapak Anthony M.Pd & Ibu Zulaikha M.Hum",
-      /** Foto di bingkai oval (rasio ±3:4, potret). */
+      /** Foto di bingkai oval (rasio ±4:5, potret; foto mengisi penuh bingkai, dipotong dari tengah). */
       foto: "/images/photos/bride.webp", // [Foto #3] lihat docs/PANDUAN-FOTO.md
       posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
     },
@@ -81,7 +86,7 @@ export const undangan = {
       label: "The Groom",
       // Di desain asli tertulis "Putri dari" (typo template) → dibenarkan jadi "Putra dari".
       orangTua: "Putra dari Bapak Ahmad  &\nIbu Wahidah M.Pharm",
-      /** Foto di bingkai oval (rasio ±3:4, potret). */
+      /** Foto di bingkai oval (rasio ±4:5, potret; foto mengisi penuh bingkai, dipotong dari tengah). */
       foto: "/images/photos/groom.webp", // [Foto #4] lihat docs/PANDUAN-FOTO.md
       posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
     },
