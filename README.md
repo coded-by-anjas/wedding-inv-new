@@ -37,7 +37,10 @@ Cukup ganti `acara.tanggal` (format `TAHUN-BULAN-TANGGAL`, mis. `"2027-03-14"`).
 - baris kalender 5 hari: 2 hari sebelum s/d 2 hari sesudah hari H. **Hari H selalu di kolom tengah (ke-3)**, yang diberi lingkaran merah. Mau isi manual? Isi `acara.kalender` dengan 5 item, item ke-3 harus hari H.
 
 ### Foto
+> 📸 **Peta lengkap semua foto (bergambar) + cara ganti, geser/zoom & ganti lagu: [docs/PANDUAN-FOTO.md](docs/PANDUAN-FOTO.md)**
+
 Taruh foto di `public/images/photos/` lalu ganti path-nya di config (`cover.foto`, `kids.foto`, `mempelai.wanita.foto`, `mempelai.pria.foto`, `story.foto`, `galeri.foto[0..3]`). Format jpg/png/webp bisa. Usahakan rasionya mirip foto contoh (ada catatan rasio di config). Supaya ringan, kecilkan dulu ke lebar ±1000 px.
+- Tiap foto punya `posisiFoto: { x, y, zoom }` untuk geser/zoom foto di bingkai tanpa crop ulang.
 - `kids.foto` = **satu** foto landscape berisi 2 anak berdampingan, otomatis dipotong jadi 2 bingkai (kiri & kanan).
 
 ### Panjang teks

@@ -6,6 +6,8 @@
  *  - Ganti teks di dalam tanda kutip. Pakai "\n" untuk pindah baris.
  *  - Foto: taruh file di /public/images/photos/ lalu ganti path-nya (mis. "/images/photos/prewed-1.jpg").
  *    Usahakan rasio foto mirip foto contoh supaya pas di bingkai.
+ *    Peta semua foto (bergambar): docs/PANDUAN-FOTO.md
+ *    posisiFoto: x = geser kanan(+)/kiri(-), y = geser bawah(+)/atas(-) dalam % bingkai; zoom 1 = normal, 1.2 = diperbesar 20%.
  *  - Teks yang lebih panjang dari aslinya otomatis dikecilkan sedikit supaya tetap muat di kotaknya.
  *    Tetap usahakan panjangnya mirip teks contoh (lihat catatan "maks ±" di tiap bagian).
  *  - Tanggal (acara.tanggal) otomatis dipakai untuk: countdown, "09.12.2026", "Desember 2026", dan baris kalender.
@@ -37,7 +39,8 @@ export const undangan = {
     tandaDan: "&",
     tombolBuka: "Buka Undangan",
     /** Foto di bingkai perak cover (rasio ±4:5, potret). */
-    foto: "/images/photos/cover.webp",
+    foto: "/images/photos/cover.webp", // [Foto #1] lihat docs/PANDUAN-FOTO.md
+    posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
   },
 
   // ───────────────────────── AYAT (section pembuka) ─────────────────────────
@@ -56,7 +59,8 @@ export const undangan = {
     penutup: "And this is where it begins.",
     /** SATU foto berisi 2 anak berdampingan (rasio ±3:2, landscape);
      *  otomatis dipotong jadi 2 bingkai: bagian kiri & bagian kanan. */
-    foto: "/images/photos/kids.webp",
+    foto: "/images/photos/kids.webp", // [Foto #2] lihat docs/PANDUAN-FOTO.md
+    posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
   },
 
   // ───────────────────────── MEMPELAI ─────────────────────────
@@ -68,7 +72,8 @@ export const undangan = {
       label: "The Bride",
       orangTua: "Putri dari Bapak Anthony M.Pd & Ibu Zulaikha M.Hum",
       /** Foto di bingkai oval (rasio ±3:4, potret). */
-      foto: "/images/photos/bride.webp",
+      foto: "/images/photos/bride.webp", // [Foto #3] lihat docs/PANDUAN-FOTO.md
+      posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
     },
     pria: {
       panggilan: "Rifqi",
@@ -76,7 +81,9 @@ export const undangan = {
       label: "The Groom",
       // Di desain asli tertulis "Putri dari" (typo template) → dibenarkan jadi "Putra dari".
       orangTua: "Putra dari Bapak Ahmad  &\nIbu Wahidah M.Pharm",
-      foto: "/images/photos/groom.webp",
+      /** Foto di bingkai oval (rasio ±3:4, potret). */
+      foto: "/images/photos/groom.webp", // [Foto #4] lihat docs/PANDUAN-FOTO.md
+      posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
     },
   },
 
@@ -123,7 +130,8 @@ export const undangan = {
     ],
     penutup: "From \n“hello” \nto \nforever",
     /** Foto berdua, dipakai di 2 liontin hati (rasio ±3:4). */
-    foto: "/images/photos/story.webp",
+    foto: "/images/photos/story.webp", // [Foto #5] lihat docs/PANDUAN-FOTO.md
+    posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
   },
 
   // ───────────────────────── WEDDING GIFT & KADO FISIK ─────────────────────────
@@ -184,10 +192,17 @@ export const undangan = {
   galeri: {
     /** 4 foto grid 2×2 (rasio ±3:4, potret). */
     foto: [
-      "/images/photos/gallery-1.webp",
-      "/images/photos/gallery-2.webp",
-      "/images/photos/gallery-3.webp",
-      "/images/photos/gallery-4.webp",
+      "/images/photos/gallery-1.webp", // [Foto #6] lihat docs/PANDUAN-FOTO.md
+      "/images/photos/gallery-2.webp", // [Foto #7] lihat docs/PANDUAN-FOTO.md
+      "/images/photos/gallery-3.webp", // [Foto #8] lihat docs/PANDUAN-FOTO.md
+      "/images/photos/gallery-4.webp", // [Foto #9] lihat docs/PANDUAN-FOTO.md
+    ],
+    /** Geser/zoom per foto galeri, urutannya sama dengan daftar di atas. */
+    posisiFoto: [
+      { x: 0, y: 0, zoom: 1 }, // Foto #6
+      { x: 0, y: 0, zoom: 1 }, // Foto #7
+      { x: 0, y: 0, zoom: 1 }, // Foto #8
+      { x: 0, y: 0, zoom: 1 }, // Foto #9
     ],
   },
 

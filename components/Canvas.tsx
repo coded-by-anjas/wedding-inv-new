@@ -2,7 +2,7 @@
 
 import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
 import type { Anim, El, GroupEl, ImageEl, Section, ShapeEl, TextStyle } from "@/lib/layoutTypes";
-import { fill } from "@/lib/template";
+import { fill, resolvePath } from "@/lib/template";
 import { fontStack, sizeFix } from "@/lib/fontStacks";
 import { EmbedFrame } from "./embeds/EmbedFrame";
 import { CopyButton } from "./embeds/CopyButton";
@@ -67,24 +67,42 @@ function Linked({ link, children }: { link?: string; children: ReactNode }) {
   return <a className="el-link" href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
+/** posisiFoto dari config untuk token {{x.foto}} / {{galeri.foto.N}}: x/y = geser (% bingkai), zoom = perbesar. */
+type Posisi = { x?: number; y?: number; zoom?: number };
+function posisiFor(token: string, data: unknown): Required<Posisi> {
+  const m = token.match(/\{\{\s*([\w.]+?)\.foto(\.\d+)?\s*\}\}/);
+  const p = (m ? resolvePath(data, `${m[1]}.posisiFoto${m[2] ?? ""}`) : undefined) as Posisi | undefined;
+  return { x: Number(p?.x) || 0, y: Number(p?.y) || 0, zoom: Number(p?.zoom) > 0 ? Number(p?.zoom) : 1 };
+}
+
 function ImageNode({ el, s }: { el: ImageEl; s: number }) {
   const { data } = useCtx();
   const src = fill(el.src, data);
+  const pos = posisiFor(el.src, data);
   const flipX = el.flags?.includes("G");
   const style: CSSProperties = {
     position: "absolute", left: u(el.crop.x * s), top: u(el.crop.y * s), width: u(el.crop.w * s), height: u(el.crop.h * s),
-    maxWidth: "none",
+    maxWidth: "none", objectFit: "cover",
   };
+  const moved = pos.x || pos.y || pos.zoom !== 1;
   // el.recolor: sudah diproses jadi putih-transparan di file webp-nya.
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", transform: flipX ? "scaleX(-1)" : undefined, opacity: el.transparency ? 1 - el.transparency : undefined }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" draggable={false} loading="lazy" decoding="async" style={style} />
+      <div style={{ position: "absolute", inset: 0, transform: moved ? `translate(${pos.x}%, ${pos.y}%) scale(${pos.zoom})` : undefined }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" draggable={false} loading="lazy" decoding="async" style={style} />
+      </div>
     </div>
   );
 }
 
 const RECT = /^M0 0L(\d+(?:\.\d+)?) 0L\1 (\d+(?:\.\d+)?)L0 \2Z$/;
+
+function svgPosTransform(p: Required<Posisi>, vx: number, vy: number, vw: number, vh: number): string | undefined {
+  if (!p.x && !p.y && p.zoom === 1) return undefined;
+  const cx = vx + vw / 2, cy = vy + vh / 2;
+  return `translate(${(p.x / 100) * vw + cx} ${(p.y / 100) * vh + cy}) scale(${p.zoom}) translate(${-cx} ${-cy})`;
+}
 
 function ShapeNode({ el, s }: { el: ShapeEl; s: number }) {
   const { data } = useCtx();
@@ -101,7 +119,14 @@ function ShapeNode({ el, s }: { el: ShapeEl; s: number }) {
           p.image && p.imageBox ? (
             <g key={k}>
               <clipPath id={`c-${el.id}-${k}`}><path d={p.d} /></clipPath>
-              <image href={fill(p.image, data)} x={p.imageBox.x} y={p.imageBox.y} width={p.imageBox.w} height={p.imageBox.h} preserveAspectRatio="none" clipPath={`url(#c-${el.id}-${k})`} />
+              <g clipPath={`url(#c-${el.id}-${k})`}>
+                <g transform={svgPosTransform(posisiFor(p.image, data), vx, vy, vw, vh)}>
+                  {/* skala dinormalkan supaya foto dengan rasio lain tidak gepeng (slice = crop otomatis) */}
+                  <g transform={`scale(${vw / el.w} ${vh / el.h})`}>
+                    <image href={fill(p.image, data)} x={(p.imageBox.x * el.w) / vw} y={(p.imageBox.y * el.h) / vh} width={(p.imageBox.w * el.w) / vw} height={(p.imageBox.h * el.h) / vh} preserveAspectRatio="xMidYMid slice" />
+                  </g>
+                </g>
+              </g>
             </g>
           ) : (
             <path key={k} d={p.d} fill={p.color ?? "none"} />
