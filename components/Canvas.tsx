@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import type { Anim, El, GroupEl, ImageEl, Section, ShapeEl, TextEl, TextStyle } from "@/lib/layoutTypes";
+import type { El, GroupEl, ImageEl, Section, ShapeEl, TextEl, TextStyle } from "@/lib/layoutTypes";
 import { fill, resolvePath } from "@/lib/template";
 import { fontStack, sizeFix } from "@/lib/fontStacks";
 import { EmbedFrame } from "./embeds/EmbedFrame";
@@ -20,16 +20,16 @@ export const u = (n: number) => `calc(var(--u) * ${r(n)})`;
 
 const COPY_INDEX: Record<string, number> = { LBY9fSQt1203tHFM: 0, LBt0vHYmvZ0f3lJr: 1 };
 
-function animProps(anim: Anim | undefined, i: number, text?: string): { className: string; style: CSSProperties } {
-  if (!anim) return { className: "el-in", style: {} };
-  const base = anim.durationUs ? Math.min(2.2, anim.durationUs / 1e6 / 2.6) : 0.9;
-  const delay = Math.min(i * 0.1, 1.1) + (anim.delayUs ? Math.min(1, anim.delayUs / 1e6 / 3) : 0);
-  const style = { "--t": `${base}s`, "--d": `${delay.toFixed(2)}s` } as CSSProperties;
-  if (anim.type === "typewriter" && text) {
-    const n = Math.max(4, text.length);
-    Object.assign(style, { "--t": `${Math.min(2.4, n * (anim.speed ?? 0.04))}s`, "--steps": n });
-  }
-  return { className: `a a-${anim.type}`, style };
+function animProps(el: El): { className: string; style: CSSProperties } {
+  if (!el.anim && el.type !== "text") return { className: "el-in", style: {} };
+  const portrait = el.type === "image" || (el.type === "shape" && el.paths.some((p) => p.image));
+  const script = el.type === "text" && ["New Icon Script", "Jimmy Script", "Dreamy", "Snell Roundhand"].includes(el.font);
+  // Roles determine pacing; decorative layers must not delay the reading order.
+  const type = portrait ? "portrait" : el.type === "text" ? "rise" : "fade";
+  return {
+    className: `a a-${type}`,
+    style: { "--t": script ? ".85s" : portrait ? "1s" : ".7s", "--d": el.type === "text" ? (script ? ".12s" : ".06s") : "0s" } as CSSProperties,
+  };
 }
 
 function textCss(t: TextStyle, s: number): CSSProperties {
@@ -265,19 +265,19 @@ function Group({ el, s }: { el: GroupEl; s: number }) {
   return (
     <>
       {el.children.map((c, i) => (
-        <Node key={c.id ?? i} el={c} s={k} i={i} nested />
+        <Node key={c.id ?? i} el={c} s={k} nested />
       ))}
     </>
   );
 }
 
-function Node({ el, s, i, nested }: { el: El; s: number; i: number; nested?: boolean }) {
-  const text = el.type === "text" ? el.text : undefined;
-  const a = animProps(el.anim, i, text);
+function Node({ el, s, nested }: { el: El; s: number; nested?: boolean }) {
+  const a = animProps(el);
   const link = !nested || el.type === "group" ? findLink(el) : undefined;
   return (
     <div
       className="el"
+      data-reveal={a.className.startsWith("a ") ? "" : undefined}
       style={{
         left: u(el.x * s), top: u(el.y * s), width: u(el.w * s), height: u(el.h * s),
         transform: el.rot ? `rotate(${el.rot}deg)` : undefined,
@@ -287,6 +287,22 @@ function Node({ el, s, i, nested }: { el: El; s: number; i: number; nested?: boo
         <Linked link={link}>
           <Inner el={el} s={s} />
         </Linked>
+      </div>
+    </div>
+  );
+}
+
+function DrawnHeart() {
+  const { data } = useCtx();
+  // Keep the optional parents' copy clear if it is restored in the config.
+  const withParents = Boolean(resolvePath(data, "mempelai.wanita.orangTua"));
+  const width = withParents ? 64 : 300;
+  return (
+    <div className="el heart-decoration" data-reveal="" aria-hidden="true" style={{ left: u((1366 - width) / 2), top: u(withParents ? 1530 : 1355), width: u(width), height: u(withParents ? 40 : 215) }}>
+      <div className="a a-fade" style={{ "--t": ".4s", "--d": ".12s" } as CSSProperties}>
+        <svg className="heart-ink" viewBox="0 0 125 122" width="100%" height="100%" fill="none">
+          <path className="heart-stroke" pathLength="1" d="M54 91 C24 72 5 45 13 26 C22 3 57 9 77 39 C81 45 83 58 79 59 C73 60 77 43 82 33 C101 -3 122 7 111 36 C98 69 70 96 48 112" />
+        </svg>
       </div>
     </div>
   );
@@ -305,8 +321,9 @@ export function SectionView({ section, className }: { section: Section; classNam
         <img src={bg.src} alt="" aria-hidden className="sec-bg" style={{ left: u(bg.box.x), top: u(bg.box.y), width: u(bg.box.w), height: u(bg.box.h) }} />
       ) : null}
       {section.elements.map((el, i) => (
-        <Node key={el.id ?? i} el={el} s={1} i={i} />
+        <Node key={el.id ?? i} el={el} s={1} />
       ))}
+      {section.id === "PB8vnydFdpP3JTzQ" ? <DrawnHeart /> : null}
     </section>
   );
 }

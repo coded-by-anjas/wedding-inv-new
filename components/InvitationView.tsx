@@ -39,16 +39,25 @@ export function InvitationView({ guestName }: { guestName: string | null }) {
     document.documentElement.classList.toggle("lock", stage !== "open");
   }, [stage]);
 
-  // Animasi elemen saat section masuk layar.
+  // Reveal each element once, including the lower parts of tall sections.
   useEffect(() => {
-    if (stage === "cover") return;
+    if (stage !== "open") return;
     const root = mainRef.current;
     if (!root) return;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
-      { threshold: 0.12 },
-    );
-    root.querySelectorAll("[data-sec]").forEach((s) => io.observe(s));
+    const elements = root.querySelectorAll<HTMLElement>("[data-reveal]");
+    const reveal = (element: Element) => element.firstElementChild?.classList.add("is-visible");
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach(reveal);
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        reveal(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -32px 0px" });
+    elements.forEach((element) => io.observe(element));
     return () => io.disconnect();
   }, [stage]);
 

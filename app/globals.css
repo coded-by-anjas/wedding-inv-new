@@ -40,25 +40,35 @@ body {
 .guest-sub { font-size: .9em; opacity: .85; }
 .guest-name { font-size: calc(1.9em * var(--name-fit, 1)); font-weight: 600; margin-top: .15em; padding: 0 .4em; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; border-bottom: 1px solid rgba(252,250,225,.45); }
 
-/* ===== Animasi (pengganti preset animasi Canva) ===== */
+/* Reveal once per element; the cover uses its own entrance trigger. */
 .a { opacity: 0; }
-.in .a { animation-duration: var(--t, .9s); animation-delay: var(--d, 0s); animation-fill-mode: both; animation-timing-function: cubic-bezier(.22,.8,.3,1); }
-.in .a-rise { animation-name: a-rise; }
-.in .a-fade { animation-name: a-fade; }
-.in .a-pop { animation-name: a-pop; }
-.in .a-drift { animation-name: a-drift; }
-.in .a-wipe { animation-name: a-wipe; }
-.in .a-baseline { animation-name: a-baseline; }
-.in .a-typewriter { animation-name: a-type; }
-.in .a[class*="a-preset"] { animation-name: a-fade; }
-@keyframes a-rise { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: none; } }
+.a.is-visible, .cover .in .a {
+  animation-duration: var(--t, .8s);
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.22,.68,.3,1);
+}
+.a-rise { animation-name: none; }
+.a.is-visible.a-rise, .cover .in .a-rise { animation-name: a-rise; }
+.a.is-visible.a-fade, .cover .in .a-fade { animation-name: a-fade; }
+.a.is-visible.a-portrait, .cover .in .a-portrait { animation-name: a-portrait; }
+@keyframes a-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes a-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
-@keyframes a-drift { from { opacity: 0; transform: translateX(-8%); } to { opacity: 1; transform: none; } }
-@keyframes a-wipe { from { opacity: 1; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
-@keyframes a-baseline { from { opacity: 0; transform: translateY(30%); } to { opacity: 1; transform: none; } }
-@keyframes a-type { from { opacity: 0; transform: translateY(.15em); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .a { opacity: 1 !important; animation: none !important; } .cover { transition: none; } }
+@keyframes a-portrait { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+.heart-decoration { pointer-events: none; color: #fcfae1; }
+.heart-ink { overflow: visible; transform-origin: 50% 50%; }
+.heart-stroke { stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-visible .heart-stroke { animation: draw-heart 2.5s .2s cubic-bezier(.35,.05,.35,1) both; }
+.is-visible .heart-ink { animation: heart-finish .8s 2.7s ease-in-out both; }
+@keyframes draw-heart { from { stroke-dashoffset: 1; opacity: .6; } to { stroke-dashoffset: 0; opacity: .95; } }
+@keyframes heart-finish { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.045); } }
+@media (prefers-reduced-motion: reduce) {
+  .a { opacity: 1 !important; animation: none !important; transform: none !important; }
+  .heart-stroke, .is-visible .heart-stroke { animation: none; stroke-dashoffset: 0; opacity: .95; }
+  .is-visible .heart-ink { animation: none; }
+  .cover { transition: none; }
+  .music-toggle.is-playing svg { animation: none !important; }
+}
 
 /* ===== Tombol musik ===== */
 .music-toggle {
