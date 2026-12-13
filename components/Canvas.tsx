@@ -1,0 +1,231 @@
+"use client";
+
+import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
+import type { Anim, El, GroupEl, ImageEl, Section, ShapeEl, TextStyle } from "@/lib/layoutTypes";
+import { fill } from "@/lib/template";
+import { fontStack, sizeFix } from "@/lib/fontStacks";
+import { EmbedFrame } from "./embeds/EmbedFrame";
+import { CopyButton } from "./embeds/CopyButton";
+import { Rsvp } from "./embeds/Rsvp";
+import { Countdown } from "./embeds/Countdown";
+import type { InvData } from "@/lib/data";
+
+export type CanvasCtx = { data: InvData; onOpen?: () => void };
+export const Ctx = createContext<CanvasCtx | null>(null);
+const useCtx = () => useContext(Ctx)!;
+
+const r = (n: number) => Math.round(n * 1000) / 1000;
+/** Satuan desain (kanvas lebar 1366) -> CSS. */
+export const u = (n: number) => `calc(var(--u) * ${r(n)})`;
+
+const COPY_INDEX: Record<string, number> = { LBY9fSQt1203tHFM: 0, LBt0vHYmvZ0f3lJr: 1 };
+
+function animProps(anim: Anim | undefined, i: number, text?: string): { className: string; style: CSSProperties } {
+  if (!anim) return { className: "el-in", style: {} };
+  const base = anim.durationUs ? Math.min(2.2, anim.durationUs / 1e6 / 2.6) : 0.9;
+  const delay = Math.min(i * 0.1, 1.1) + (anim.delayUs ? Math.min(1, anim.delayUs / 1e6 / 3) : 0);
+  const style = { "--t": `${base}s`, "--d": `${delay.toFixed(2)}s` } as CSSProperties;
+  if (anim.type === "typewriter" && text) {
+    const n = Math.max(4, text.length);
+    Object.assign(style, { "--t": `${Math.min(2.4, n * (anim.speed ?? 0.04))}s`, "--steps": n });
+  }
+  return { className: `a a-${anim.type}`, style };
+}
+
+function textCss(t: TextStyle, s: number): CSSProperties {
+  return {
+    fontFamily: fontStack(t.font),
+    fontSize: u(t.size * s * sizeFix(t.font)),
+    color: t.color,
+    textAlign: (t.align as CSSProperties["textAlign"]) ?? "left",
+    lineHeight: t.lineHeight ?? "1.4em",
+    letterSpacing: t.letterSpacing,
+    fontWeight: t.weight === "bold" ? 700 : undefined,
+    fontStyle: t.style === "italic" ? "italic" : undefined,
+    whiteSpace: "pre-wrap",
+    overflowWrap: "break-word",
+  };
+}
+
+function findLink(el: El): string | undefined {
+  if (el.type === "text") return el.link;
+  if (el.type === "shape") return el.label?.link;
+  if (el.type === "group") for (const c of el.children) { const l = findLink(c); if (l) return l; }
+  return undefined;
+}
+
+function Linked({ link, children }: { link?: string; children: ReactNode }) {
+  const { data, onOpen } = useCtx();
+  if (!link) return <>{children}</>;
+  if (link === "open")
+    return <button type="button" className="el-link" onClick={onOpen} aria-label={data.cover.tombolBuka}>{children}</button>;
+  let href = fill(link, data);
+  if (link === "whatsapp") {
+    const k = data.gift.kado;
+    href = `https://wa.me/${k.nomorWhatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(k.pesanWhatsapp)}`;
+  }
+  return <a className="el-link" href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
+function ImageNode({ el, s }: { el: ImageEl; s: number }) {
+  const { data } = useCtx();
+  const src = fill(el.src, data);
+  const flipX = el.flags?.includes("G");
+  const style: CSSProperties = {
+    position: "absolute", left: u(el.crop.x * s), top: u(el.crop.y * s), width: u(el.crop.w * s), height: u(el.crop.h * s),
+    maxWidth: "none",
+  };
+  // el.recolor: sudah diproses jadi putih-transparan di file webp-nya.
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", transform: flipX ? "scaleX(-1)" : undefined, opacity: el.transparency ? 1 - el.transparency : undefined }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" draggable={false} loading="lazy" decoding="async" style={style} />
+    </div>
+  );
+}
+
+const RECT = /^M0 0L(\d+(?:\.\d+)?) 0L\1 (\d+(?:\.\d+)?)L0 \2Z$/;
+
+function ShapeNode({ el, s }: { el: ShapeEl; s: number }) {
+  const { data } = useCtx();
+  const [vx, vy, vw, vh] = el.viewBox;
+  const p0 = el.paths[0];
+  let body: ReactNode;
+  if (el.paths.length === 1 && p0 && RECT.test(p0.d) && !p0.image) {
+    const rad = Math.min((p0.radius ?? 0) * s, (el.h * s) / 2);
+    body = <div style={{ position: "absolute", inset: 0, background: p0.color, borderRadius: u(rad) }} />;
+  } else {
+    body = (
+      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} preserveAspectRatio="none" width="100%" height="100%" style={{ position: "absolute", inset: 0, overflow: "visible" }} aria-hidden>
+        {el.paths.map((p, k) =>
+          p.image && p.imageBox ? (
+            <g key={k}>
+              <clipPath id={`c-${el.id}-${k}`}><path d={p.d} /></clipPath>
+              <image href={fill(p.image, data)} x={p.imageBox.x} y={p.imageBox.y} width={p.imageBox.w} height={p.imageBox.h} preserveAspectRatio="none" clipPath={`url(#c-${el.id}-${k})`} />
+            </g>
+          ) : (
+            <path key={k} d={p.d} fill={p.color ?? "none"} />
+          ),
+        )}
+      </svg>
+    );
+  }
+  return (
+    <>
+      {body}
+      {el.label && el.label.text.trim() ? (
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", ...textCss(el.label, s) }}>
+          {fill(el.label.text, data)}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+function GuestNode({ s, w }: { s: number; w: number }) {
+  const { data } = useCtx();
+  // Nama panjang otomatis dikecilkan supaya tetap muat.
+  const fit = Math.max(0.55, Math.min(1, 22 / Math.max(22, data.guestName.length)));
+  return (
+    <div className="guest-block" style={{ fontSize: u(36 * s), width: u(w * s), ["--name-fit" as string]: fit }}>
+      <div className="guest-greet" style={{ fontFamily: fontStack("Lora") }}>{data.tamu.sapaan}</div>
+      <div className="guest-sub" style={{ fontFamily: fontStack("Lora") }}>{data.tamu.subSapaan}</div>
+      <div className="guest-name" style={{ fontFamily: fontStack("Cormorant Garamond") }}>{data.guestName}</div>
+    </div>
+  );
+}
+
+function Inner({ el, s }: { el: El; s: number }) {
+  const { data } = useCtx();
+  switch (el.type) {
+    case "text": {
+      const value = fill(el.text, data);
+      const css = textCss(el, s);
+      // Teks 1 baris (judul script besar): jangan dibungkus ke baris baru kalau font pengganti lebih lebar.
+      const single = !el.text.includes("\n") && el.h < el.size * 2;
+      if (single) Object.assign(css, { whiteSpace: "nowrap", display: "flex", justifyContent: el.align === "center" ? "center" : el.align === "right" ? "flex-end" : "flex-start" });
+      // Teks lebih panjang dari aslinya -> font dikecilkan otomatis (min 55%).
+      if (el.origLen && value.length > el.origLen * 1.05) {
+        const ratio = el.origLen / value.length;
+        const f = Math.max(0.55, single ? ratio : Math.sqrt(ratio));
+        css.fontSize = u(el.size * s * sizeFix(el.font) * f);
+      }
+      return <div style={css}>{value}</div>;
+    }
+    case "image":
+      return <ImageNode el={el} s={s} />;
+    case "shape":
+      return <ShapeNode el={el} s={s} />;
+    case "line":
+      return <div style={{ position: "absolute", inset: 0, background: el.color }} />;
+    case "group":
+      return <Group el={el} s={s} />;
+    case "guest":
+      return <GuestNode s={s} w={el.w} />;
+    case "embed": {
+      const k = el.w / el.inner.w;
+      return (
+        <EmbedFrame innerW={el.inner.w} innerH={el.inner.h} scaleHint={k}>
+          {el.kind === "copyButton" ? (
+            <CopyButton text={data.gift.rekening[COPY_INDEX[el.id] ?? 0]?.nomor ?? ""} label={data.gift.tombolCopy} copied={data.gift.tombolCopied} />
+          ) : el.kind === "rsvp" ? (
+            <Rsvp guestName={data.isDefaultGuest ? "" : data.guestName} />
+          ) : el.kind === "countdown" ? (
+            <Countdown target={data.auto.targetCountdown} labels={data.countdown.label} ariaLabel={data.countdown.judul} />
+          ) : null}
+        </EmbedFrame>
+      );
+    }
+  }
+}
+
+function Group({ el, s }: { el: GroupEl; s: number }) {
+  const k = (el.w / el.inner.w) * s;
+  return (
+    <>
+      {el.children.map((c, i) => (
+        <Node key={c.id ?? i} el={c} s={k} i={i} nested />
+      ))}
+    </>
+  );
+}
+
+function Node({ el, s, i, nested }: { el: El; s: number; i: number; nested?: boolean }) {
+  const text = el.type === "text" ? el.text : undefined;
+  const a = animProps(el.anim, i, text);
+  const link = !nested || el.type === "group" ? findLink(el) : undefined;
+  return (
+    <div
+      className="el"
+      style={{
+        left: u(el.x * s), top: u(el.y * s), width: u(el.w * s), height: u(el.h * s),
+        transform: el.rot ? `rotate(${el.rot}deg)` : undefined,
+      }}
+    >
+      <div className={a.className} style={a.style}>
+        <Linked link={link}>
+          <Inner el={el} s={s} />
+        </Linked>
+      </div>
+    </div>
+  );
+}
+
+export function SectionView({ section, className }: { section: Section; className?: string }) {
+  const bg = section.bgImage;
+  return (
+    <section
+      data-sec={section.index}
+      className={`sec ${className ?? ""}`}
+      style={{ height: u(section.h), backgroundColor: section.bgColor }}
+    >
+      {bg ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={bg.src} alt="" aria-hidden className="sec-bg" style={{ left: u(bg.box.x), top: u(bg.box.y), width: u(bg.box.w), height: u(bg.box.h) }} />
+      ) : null}
+      {section.elements.map((el, i) => (
+        <Node key={el.id ?? i} el={el} s={1} i={i} />
+      ))}
+    </section>
+  );
+}
