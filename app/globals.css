@@ -23,6 +23,8 @@ body {
 .el { position: absolute; transform-origin: center center; }
 .el > div { position: absolute; inset: 0; }
 .el img, .el svg { user-select: none; -webkit-user-drag: none; }
+.canvas-text { position: absolute; inset: 0; display: flex; align-items: center; box-sizing: border-box; padding: .12em .18em; }
+.canvas-text-content { width: 100%; min-width: 0; flex: none; }
 .el-link { position: absolute; inset: 0; display: block; cursor: pointer; color: inherit; text-decoration: none; background: none; border: 0; padding: 0; }
 .el-link:active { transform: scale(0.98); }
 
@@ -36,7 +38,7 @@ body {
 .guest-block { position: absolute; inset: 0; margin: 0 auto; text-align: center; color: #fcfae1; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.35; }
 .guest-greet { font-size: 1em; letter-spacing: .04em; opacity: .9; }
 .guest-sub { font-size: .9em; opacity: .85; }
-.guest-name { font-size: calc(1.9em * var(--name-fit, 1)); font-weight: 600; margin-top: .15em; padding: 0 .4em; border-bottom: 1px solid rgba(252,250,225,.45); }
+.guest-name { font-size: calc(1.9em * var(--name-fit, 1)); font-weight: 600; margin-top: .15em; padding: 0 .4em; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; border-bottom: 1px solid rgba(252,250,225,.45); }
 
 /* ===== Animasi (pengganti preset animasi Canva) ===== */
 .a { opacity: 0; }
@@ -47,15 +49,15 @@ body {
 .in .a-drift { animation-name: a-drift; }
 .in .a-wipe { animation-name: a-wipe; }
 .in .a-baseline { animation-name: a-baseline; }
-.in .a-typewriter { animation-name: a-type; animation-timing-function: steps(var(--steps, 20), end); }
+.in .a-typewriter { animation-name: a-type; }
 .in .a[class*="a-preset"] { animation-name: a-fade; }
 @keyframes a-rise { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: none; } }
 @keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes a-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
 @keyframes a-drift { from { opacity: 0; transform: translateX(-8%); } to { opacity: 1; transform: none; } }
 @keyframes a-wipe { from { opacity: 1; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
-@keyframes a-baseline { from { opacity: 0; transform: translateY(30%); clip-path: inset(0 0 30% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
-@keyframes a-type { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 -5% 0 0); } }
+@keyframes a-baseline { from { opacity: 0; transform: translateY(30%); } to { opacity: 1; transform: none; } }
+@keyframes a-type { from { opacity: 0; transform: translateY(.15em); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .a { opacity: 1 !important; animation: none !important; } .cover { transition: none; } }
 
 /* ===== Tombol musik ===== */

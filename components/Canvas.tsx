@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
-import type { Anim, El, GroupEl, ImageEl, Section, ShapeEl, TextStyle } from "@/lib/layoutTypes";
+import { createContext, useContext, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import type { Anim, El, GroupEl, ImageEl, Section, ShapeEl, TextEl, TextStyle } from "@/lib/layoutTypes";
 import { fill, resolvePath } from "@/lib/template";
 import { fontStack, sizeFix } from "@/lib/fontStacks";
 import { EmbedFrame } from "./embeds/EmbedFrame";
@@ -160,23 +160,79 @@ function GuestNode({ s, w }: { s: number; w: number }) {
   );
 }
 
+/** Fit the rendered font, including wrapped lines, inside its reserved space. */
+function TextNode({ el, s }: { el: TextEl; s: number }) {
+  const { data } = useCtx();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const value = fill(el.text, data);
+  const single = !value.includes("\n") && el.h < el.size * 2;
+  const fontSize = el.textOffset ? el.size * sizeFix(el.font) : Math.min(el.size * sizeFix(el.font), el.h / 1.5);
+
+  useEffect(() => {
+    if (el.textOffset) return;
+    const frame = frameRef.current;
+    const content = contentRef.current;
+    if (!frame || !content) return;
+
+    function fit() {
+      if (!frame || !content || !frame.clientWidth || !frame.clientHeight) return;
+      // Reset before measuring so resizing back up restores the intended size.
+      content.style.fontSize = u(fontSize * s);
+      const base = parseFloat(getComputedStyle(content).fontSize);
+      const styles = getComputedStyle(frame);
+      const height = frame.clientHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
+      // scrollWidth/clientWidth use rounded CSS pixels. Comparing scrollWidth
+      // with a fractional padding subtraction can report overflow at every
+      // font size, driving even short names down to zero.
+      const fits = () => content.scrollWidth <= content.clientWidth + 1 && content.scrollHeight <= Math.ceil(height) + 1;
+      if (fits()) return;
+
+      let low = 0;
+      let high = base;
+      for (let i = 0; i < 10; i++) {
+        const mid = (low + high) / 2;
+        content.style.fontSize = `${mid}px`;
+        if (fits()) low = mid;
+        else high = mid;
+      }
+      content.style.fontSize = `${low}px`;
+    }
+
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(frame);
+    document.fonts.addEventListener("loadingdone", fit);
+    let active = true;
+    void document.fonts.ready.then(() => { if (active) fit(); });
+    return () => {
+      active = false;
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", fit);
+    };
+  }, [value, fontSize, s, el.font, el.lineHeight, el.textOffset, single]);
+
+  return (
+    <div ref={frameRef} className="canvas-text" style={{ fontSize: u(fontSize * s) }}>
+      <div
+        ref={contentRef}
+        className="canvas-text-content"
+        style={{
+          ...textCss(el, s), fontSize: u(fontSize * s), whiteSpace: single ? "nowrap" : "pre-wrap",
+          ...(el.textOffset ? { position: "absolute", left: u(el.textOffset.x * s), top: u(el.textOffset.y * s) } : {}),
+        }}
+      >
+        {value}
+      </div>
+    </div>
+  );
+}
+
 function Inner({ el, s }: { el: El; s: number }) {
   const { data } = useCtx();
   switch (el.type) {
-    case "text": {
-      const value = fill(el.text, data);
-      const css = textCss(el, s);
-      // Teks 1 baris (judul script besar): jangan dibungkus ke baris baru kalau font pengganti lebih lebar.
-      const single = !el.text.includes("\n") && el.h < el.size * 2;
-      if (single) Object.assign(css, { whiteSpace: "nowrap", display: "flex", justifyContent: el.align === "center" ? "center" : el.align === "right" ? "flex-end" : "flex-start" });
-      // Teks lebih panjang dari aslinya -> font dikecilkan otomatis (min 55%).
-      if (el.origLen && value.length > el.origLen * 1.05) {
-        const ratio = el.origLen / value.length;
-        const f = Math.max(0.55, single ? ratio : Math.sqrt(ratio));
-        css.fontSize = u(el.size * s * sizeFix(el.font) * f);
-      }
-      return <div style={css}>{value}</div>;
-    }
+    case "text":
+      return <TextNode el={el} s={s} />;
     case "image":
       return <ImageNode el={el} s={s} />;
     case "shape":

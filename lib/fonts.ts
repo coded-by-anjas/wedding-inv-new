@@ -2,6 +2,11 @@ import {
   Lora, Cormorant_Garamond, Simonetta, Amiri, Work_Sans, Poppins, Arimo,
   Great_Vibes, Alex_Brush, Sacramento, Courier_Prime, Patrick_Hand, Pinyon_Script, DM_Sans,
 } from "next/font/google";
+import localFont from "next/font/local";
+
+const newIconScript = localFont({ src: "../public/fonts/new-icon-script.woff", weight: "400", variable: "--f-newicon", display: "swap" });
+const jimmyScript = localFont({ src: "../public/fonts/jimmy-script.woff", weight: "300", variable: "--f-jimmy", display: "swap" });
+const dreamy = localFont({ src: "../public/fonts/dreamy.woff", weight: "400", variable: "--f-dreamy", display: "swap" });
 
 // Font gratis (Google). Font Canva berbayar diganti font yang mirip (lihat FONT_STACKS).
 const lora = Lora({ subsets: ["latin"], variable: "--f-lora", display: "swap" });
@@ -22,4 +27,5 @@ const dmSans = DM_Sans({ subsets: ["latin"], variable: "--f-dmsans", display: "s
 export const fontVariables = [
   lora, cormorant, simonetta, amiri, workSans, poppins, arimo, greatVibes, alexBrush, sacramento,
   courierPrime, patrickHand, pinyon, dmSans,
+  newIconScript, jimmyScript, dreamy,
 ].map((f) => f.variable).join(" ");

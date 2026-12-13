@@ -5,7 +5,11 @@ export type TextStyle = {
   text: string; font: string; size: number; color?: string; align?: string;
   lineHeight?: string; letterSpacing?: string; weight?: string; style?: string; link?: string;
 };
-export type TextEl = Base & TextStyle & { type: "text"; origLen?: number };
+export type TextEl = Base & TextStyle & {
+  type: "text"; origLen?: number;
+  /** Offset tipografi dari layout referensi; ukuran dan baris dipertahankan. */
+  textOffset?: { x: number; y: number };
+};
 export type ImageEl = Base & { type: "image"; src: string; crop: Box; recolor?: Record<string, string>; flags?: string[]; transparency?: number };
 export type ShapePath = { d: string; color?: string; image?: string; imageBox?: Box; radius?: number; stroke?: unknown };
 export type ShapeEl = Base & { type: "shape"; viewBox: [number, number, number, number]; paths: ShapePath[]; label?: TextStyle };

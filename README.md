@@ -1,6 +1,6 @@
 # Undangan Nikah Digital (Next.js)
 
-Recreate dari undangan matchzipp "Nashwa & Rifqi" (page-2). Dibuat pakai Next.js 16 (App Router) + TypeScript. Bisa dipakai ulang sebagai base: **semua teks & foto diatur dari satu file, `config/invitation.ts`.**
+Recreate dari undangan matchzipp "Adinda & Anjas" (page-2). Dibuat pakai Next.js 16 (App Router) + TypeScript. Bisa dipakai ulang sebagai base: **semua teks & foto diatur dari satu file, `config/invitation.ts`.**
 
 ## Jalankan lokal
 Butuh **Node 20.9+** (cek: `node -v`; kalau pakai nvm: `nvm use 20`).

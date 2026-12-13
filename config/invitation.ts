@@ -17,10 +17,10 @@
 export const undangan = {
   // ───────────────────────── META (judul tab browser & preview link WhatsApp) ─────────────────────────
   meta: {
-    judul: "The Wedding of Nashwa & Rifqi",
-    deskripsi: "Undangan pernikahan Nashwa & Rifqi — Rabu, 09 Desember 2026",
+    judul: "The Wedding of Adinda & Anjas",
+    deskripsi: "Undangan pernikahan Adinda & Anjas — Minggu, 10 Januari 2027",
     /** Judul tab untuk link tamu. {nama} diganti nama tamu. */
-    judulUntukTamu: "The Wedding of Nashwa & Rifqi — Untuk {nama}",
+    judulUntukTamu: "The Wedding of Adinda & Anjas — Untuk {nama}",
     /** Gambar preview saat link dibagikan (pakai foto cover). */
     gambarPreview: "/images/photos/cover.webp",
   },
@@ -45,8 +45,8 @@ export const undangan = {
 
   // ───────────────────────── AYAT (section pembuka) ─────────────────────────
   ayat: {
-    arab: "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍ لِّقَوْمٍۢ يَتَفَكَّرُونَ",
-    terjemahan: "“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”", // maks ± 230 karakter
+    arab: "وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ\nأَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا\nوَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى\nذَٰلِكَ لَءَايَٰتٍ لِّقَوْمٍۢ يَتَفَكَّرُونَ",
+    terjemahan: "“Dan di antara tanda-tanda (kebesaran)-Nya\nialah Dia menciptakan pasangan-pasangan\nuntukmu dari jenismu sendiri, agar kamu\ncenderung dan merasa tenteram kepadanya,\ndan Dia menjadikan di antaramu rasa kasih\ndan sayang.”", // maks ± 230 karakter
     sumber: "QS. Ar-Rum: 21",
   },
 
@@ -72,20 +72,20 @@ export const undangan = {
   mempelai: {
     kalimatUndangan: "Dengan memohon rahmat dan ridha Allah SWT,\nkami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.",
     wanita: {
-      panggilan: "Nashwa", // dipakai di cover
-      namaLengkap: "Nashwa Zahira",
+      panggilan: "Adinda", // dipakai di cover
+      namaLengkap: "Adinda",
       label: "The Bride",
-      orangTua: "Putri dari Bapak Anthony M.Pd & Ibu Zulaikha M.Hum",
+      // orangTua: "Putri dari Bapak Anthony M.Pd & Ibu Zulaikha M.Hum",
       /** Foto di bingkai oval (rasio ±4:5, potret; foto mengisi penuh bingkai, dipotong dari tengah). */
       foto: "/images/photos/bride.webp", // [Foto #3] lihat docs/PANDUAN-FOTO.md
       posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
     },
     pria: {
-      panggilan: "Rifqi",
-      namaLengkap: "Rifqi Ahmad",
+      panggilan: "Anjas",
+      namaLengkap: "Muhammad Arifanjas Rachmattullah",
       label: "The Groom",
       // Di desain asli tertulis "Putri dari" (typo template) → dibenarkan jadi "Putra dari".
-      orangTua: "Putra dari Bapak Ahmad  &\nIbu Wahidah M.Pharm",
+      // orangTua: "Putra dari Bapak Ahmad  &\nIbu Wahidah M.Pharm",
       /** Foto di bingkai oval (rasio ±4:5, potret; foto mengisi penuh bingkai, dipotong dari tengah). */
       foto: "/images/photos/groom.webp", // [Foto #4] lihat docs/PANDUAN-FOTO.md
       posisiFoto: { x: 0, y: 0, zoom: 1 }, // geser/zoom foto di bingkai (lihat panduan)
@@ -95,9 +95,9 @@ export const undangan = {
   // ───────────────────────── ACARA (tanggal, timeline, lokasi) ─────────────────────────
   acara: {
     /** Tanggal hari H (format TAHUN-BULAN-TANGGAL). Dipakai untuk countdown, label tanggal, bulan & kalender. */
-    tanggal: "2026-12-09",
+    tanggal: "2027-01-10",
     /** Jam target countdown (24 jam) & zona waktu (WIB = +07:00, WITA = +08:00, WIT = +09:00). */
-    jamCountdown: "09:00",
+    jamCountdown: "10:00",
     zonaWaktu: "+07:00",
     /** Kosongkan ("") = otomatis dari tanggal. Isi kalau mau teks sendiri. */
     labelTanggal: "", // otomatis: "09.12.2026"
@@ -111,15 +111,15 @@ export const undangan = {
     namaBulan: ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
 
     judulTimeline: "Timeline",
-    akad: { label: "Akad", jam: "08:00 WIB" },
-    resepsi: { label: "Resepsi", jam: "11:00 WIB - 17:00 WIB" },
+    akad: { label: "Akad", jam: "10:00 WIB" },
+    resepsi: { label: "Resepsi", jam: "12:00 WIB - 15:00 WIB" },
 
     judulLokasi: "Venue",
     lokasi: {
-      nama: "Kediaman Mempelai Wanita",
-      alamat: "Jl. Kenangan Manis No. 99\nKel. Rumah Impian, Kec. Sampai Tua\nKab. Happily Ever After\n12345", // maks ± 4 baris
+      nama: "Amanaia Satrio",
+      alamat: "Jl. Prof. DR. Satrio No.181, RT.1/RW.6, Karet Semanggi, Kecamatan Setiabudi, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12930", // maks ± 4 baris
       tombolMaps: "Lihat Gmaps",
-      linkMaps: "https://maps.app.goo.gl/ghVb7XN27qLpgQ2Z9",
+      linkMaps: "https://share.google/RjqdehedPmjMgT2G3",
     },
   },
 
@@ -145,8 +145,8 @@ export const undangan = {
     keterangan: "Kehadiran dan doa restu Bapak/Ibu/Saudara/i\nmerupakan kebahagiaan yang sangat berarti bagi kami. Namun, apabila berkenan memberikan tanda kasih, dapat disampaikan cashless melalui:",
     /** 2 rekening (kartu di desain ada 2). Tombol Copy menyalin "nomor". */
     rekening: [
-      { bank: "BAC", nomor: "XXXXXXXXXX", atasNama: "Nashwa Zahira" },
-      { bank: "BIS", nomor: "XXXXXXXXXX", atasNama: "Rifqi Ahmad" },
+      { bank: "BAC", nomor: "XXXXXXXXXX", atasNama: "Adinda" },
+      { bank: "BIS", nomor: "XXXXXXXXXX", atasNama: "Muhammad Arifanjas Rachmattullah" },
     ],
     awalanAtasNama: "a.n",
     tombolCopy: "Copy",
@@ -157,8 +157,8 @@ export const undangan = {
       alamat: "Jl. Kenangan Manis No. 99\nKel. Rumah Impian, Kec. Sampai Tua\nKab. Happily Ever After\n12345",
       tombolWhatsapp: "Whatsapp kami",
       /** Nomor WA format internasional tanpa "+" / spasi (contoh 6281234567890). */
-      nomorWhatsapp: "6281234567890",
-      pesanWhatsapp: "Halo, saya mau konfirmasi pengiriman kado untuk Nashwa & Rifqi 🎁",
+      nomorWhatsapp: "081229753353",
+      pesanWhatsapp: "Halo, saya mau konfirmasi pengiriman kado untuk Adinda & Anjas 🎁",
     },
   },
 
@@ -189,7 +189,7 @@ export const undangan = {
     contohUcapan: [
       { nama: "Anin", kehadiran: "hadir", ucapan: "Congrats bestikuu", tanggal: "2026-11-24" },
       { nama: "maca", kehadiran: "hadir", ucapan: "congrats, lovebird🫶🏻", tanggal: "2026-11-17" },
-      { nama: "Rafael", kehadiran: "hadir", ucapan: "Officially endgame! 💍✨ Congrats Nashwa & Rifqi, cheers to your forever love story! 🥂", tanggal: "2026-11-03" },
+      { nama: "Rafael", kehadiran: "hadir", ucapan: "Officially endgame! 💍✨ Congrats Adinda & Anjas, cheers to your forever love story! 🥂", tanggal: "2026-11-03" },
     ] as { nama: string; kehadiran: "hadir" | "tidak"; ucapan: string; tanggal: string }[],
   },
 
@@ -228,12 +228,20 @@ export const undangan = {
 
   // ───────────────────────── FONT ─────────────────────────
   font: {
-    /** Font berlisensi (opsional). Default memakai font Google yang mirip.
-     *  Kalau punya file font asli, taruh di /public/fonts/ lalu daftarkan, mis:
-     *  { family: "New Icon Script", src: "/fonts/NewIconScript.woff" }
-     *  Nama family yang dikenali: New Icon Script, Jimmy Script, Dreamy, Courier PS,
-     *  One Little Font, Snell Roundhand, Canva Sans. */
-    custom: [] as { family: string; src: string; weight?: string; style?: string }[],
+    /** Font asli dari halaman referensi, disimpan lokal di /public/fonts/. */
+    custom: [
+      { family: "New Icon Script", src: "/fonts/new-icon-script.woff", weight: "400" },
+      { family: "Jimmy Script", src: "/fonts/jimmy-script.woff", weight: "300" },
+      { family: "Dreamy", src: "/fonts/dreamy.woff", weight: "400" },
+      { family: "Simonetta", src: "/fonts/simonetta.woff", weight: "400" },
+      { family: "Lora", src: "/fonts/lora.woff", weight: "400" },
+      { family: "Cormorant Garamond", src: "/fonts/cormorant-garamond.woff", weight: "400" },
+      { family: "Courier PS", src: "/fonts/courier-ps.woff", weight: "500" },
+      { family: "One Little Font", src: "/fonts/one-little-font.woff", weight: "400" },
+      { family: "One Little Font", src: "/fonts/one-little-font-bold.woff", weight: "700" },
+      { family: "Courier New", src: "/fonts/courier-new.woff", weight: "400" },
+      { family: "Snell Roundhand", src: "/fonts/snell-roundhand.woff", weight: "400" },
+    ] as { family: string; src: string; weight?: string; style?: string }[],
   },
 };
 

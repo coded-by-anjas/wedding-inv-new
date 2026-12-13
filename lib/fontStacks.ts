@@ -21,7 +21,15 @@ const FALLBACK: Record<string, string> = {
   Poppins: "var(--f-poppins), sans-serif",
 };
 
+/** Font cover dimuat dan dipreload oleh next/font/local. */
+const LOCAL: Record<string, string> = {
+  "New Icon Script": "var(--f-newicon)",
+  "Jimmy Script": "var(--f-jimmy)",
+  Dreamy: "var(--f-dreamy)",
+};
+
 export function fontStack(name: string): string {
+  if (LOCAL[name]) return `${LOCAL[name]}, ${FALLBACK[name]}`;
   return `"${name}", ${FALLBACK[name] ?? "serif"}`;
 }
 
